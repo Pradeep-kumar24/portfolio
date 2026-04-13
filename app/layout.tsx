@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Dancing_Script, Bebas_Neue, Courier_Prime } from "next/font/google";
 import "./globals.css";
+import CommonLayout from "@/components/CommonLayout";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -10,6 +11,23 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+});
+
+const dancingScript = Dancing_Script({
+  variable: "--font-dancing-script",
+  subsets: ["latin"],
+});
+
+const bebasNeue = Bebas_Neue({
+  variable: "--font-bebas-neue",
+  subsets: ["latin"],
+  weight: "400",
+});
+
+const courierPrime = Courier_Prime({
+  variable: "--font-courier-prime",
+  subsets: ["latin"],
+  weight: ["400", "700"],
 });
 
 export const metadata: Metadata = {
@@ -25,9 +43,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${dancingScript.variable} ${courierPrime.variable} antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className={`${bebasNeue.variable} min-h-full flex flex-col`}>
+        <CommonLayout>
+          {children}
+        </CommonLayout>
+      </body>
     </html>
   );
 }
